@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Основные решения и принципы работы с формами</title>
+		<link
+			rel="stylesheet"
+			href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css"
+		/>
+		<style>
+			/* Light Theme Styles */
+			body {
+				max-width: 800px;
+				margin: 2rem auto;
+				padding: 0 1rem;
+				background-color: #ffffff;
+				color: #333333;
+				font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+					Oxygen, Ubuntu, sans-serif;
+				line-height: 1.6;
+			}
+
+			h1 {
+				border-bottom: 3px solid #2c5282;
+				padding-bottom: 0.5rem;
+				margin-bottom: 2rem;
+				color: #2d3748;
+			}
+
+			h2 {
+				color: #2c5282;
+				margin-top: 2rem;
+				padding-left: 1rem;
+				border-left: 4px solid #2c5282;
+			}
+
+			h3 {
+				color: #4a5568;
+				margin-top: 1.5rem;
+			}
+
+			.principle-card {
+				background: #f8fafc;
+				border: 1px solid #e2e8f0;
+				border-radius: 8px;
+				padding: 1.5rem;
+				margin: 1.5rem 0;
+				box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+				transition: box-shadow 0.2s ease;
+			}
+
+			.principle-card:hover {
+				box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+			}
+
+			.techniques {
+				background: #edf2f7;
+				padding: 1rem;
+				border-radius: 6px;
+				margin: 1rem 0;
+				border-left: 3px solid #4a6fa5;
+			}
+
+			.techniques ul {
+				margin: 0.5rem 0;
+				padding-left: 1.5rem;
+			}
+
+			.techniques li {
+				margin-bottom: 0.5rem;
+			}
+
+			.techniques li:last-child {
+				margin-bottom: 0;
+			}
+
+			.code-block {
+				background: #2d3748;
+				color: #e2e8f0;
+				padding: 1rem;
+				border-radius: 6px;
+				font-family: 'Courier New', monospace;
+				margin: 1rem 0;
+				overflow-x: auto;
+				border-left: 4px solid #4a6fa5;
+			}
+
+			.important-note {
+				background: #fffaf0;
+				border-left: 4px solid #dd6b20;
+				padding: 1rem;
+				margin: 1rem 0;
+				border-radius: 0 6px 6px 0;
+			}
+
+			.important-note strong {
+				color: #c05621;
+			}
+
+			.section-number {
+				background: #2c5282;
+				color: white;
+				width: 36px;
+				height: 36px;
+				border-radius: 50%;
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				margin-right: 1rem;
+				font-weight: bold;
+				font-size: 1.1rem;
+			}
+
+			.principle-header {
+				display: flex;
+				align-items: center;
+				margin-bottom: 1rem;
+			}
+
+			.key-concept {
+				background: #ebf8ff;
+				border: 1px solid #90cdf4;
+				padding: 0.75rem 1rem;
+				border-radius: 6px;
+				margin: 0.5rem 0;
+				font-weight: 500;
+				color: #2c5282;
+			}
+
+			code {
+				background-color: #edf2f7;
+				padding: 0.2rem 0.4rem;
+				border-radius: 4px;
+				font-family: 'Courier New', monospace;
+				font-size: 0.9em;
+				color: #2d3748;
+			}
+
+			.tagline {
+				color: #4a5568;
+				font-size: 1.1rem;
+				font-style: italic;
+				margin-top: -1rem;
+				margin-bottom: 2rem;
+			}
+
+			/* Стили для кнопок (если добавятся) */
+			button {
+				background-color: #2c5282;
+				color: white;
+				border: none;
+				padding: 0.5rem 1rem;
+				border-radius: 4px;
+				cursor: pointer;
+				font-weight: 500;
+				transition: background-color 0.2s ease;
+			}
+
+			button:hover {
+				background-color: #2b6cb0;
+			}
+
+			button:active {
+				background-color: #2c5282;
+			}
+
+			/* Стили для ссылок */
+			a {
+				color: #2c5282;
+				text-decoration: none;
+				border-bottom: 1px solid transparent;
+				transition: border-color 0.2s ease;
+			}
+
+			a:hover {
+				border-bottom: 1px solid #2c5282;
+			}
+
+			/* Стили для таблиц */
+			table {
+				width: 100%;
+				border-collapse: collapse;
+				margin: 1rem 0;
+			}
+
+			th {
+				background-color: #edf2f7;
+				color: #2d3748;
+				font-weight: 600;
+				text-align: left;
+				padding: 0.75rem;
+				border-bottom: 2px solid #e2e8f0;
+			}
+
+			td {
+				padding: 0.75rem;
+				border-bottom: 1px solid #e2e8f0;
+			}
+
+			tr:hover {
+				background-color: #f8fafc;
+			}
+
+			/* Стили для списков */
+			ul,
+			ol {
+				margin: 1rem 0;
+				padding-left: 1.5rem;
+			}
+
+			li {
+				margin-bottom: 0.5rem;
+			}
+
+			/* Стили для блоков цитат */
+			blockquote {
+				border-left: 4px solid #e2e8f0;
+				padding-left: 1rem;
+				margin: 1rem 0;
+				color: #4a5568;
+				font-style: italic;
+			}
+
+			/* Стили для подвала */
+			footer {
+				margin-top: 3rem;
+				padding-top: 1rem;
+				border-top: 1px solid #e2e8f0;
+				text-align: center;
+				color: #718096;
+				font-size: 0.9rem;
+			}
+
+			/* Стили для разделителей */
+			hr {
+				border: none;
+				height: 1px;
+				background-color: #e2e8f0;
+				margin: 2rem 0;
+			}
+
+			/* Стили для иконок */
+			.icon {
+				display: inline-block;
+				margin-right: 0.5rem;
+				vertical-align: middle;
+			}
+
+			/* Медиа-запросы для мобильных устройств */
+			@media (max-width: 768px) {
+				body {
+					padding: 0 0.5rem;
+					margin: 1rem auto;
+				}
+
+				.principle-card {
+					padding: 1rem;
+					margin: 1rem 0;
+				}
+
+				.principle-header {
+					flex-direction: column;
+					align-items: flex-start;
+				}
+
+				.section-number {
+					margin-bottom: 0.5rem;
+				}
+
+				h1 {
+					font-size: 1.5rem;
+				}
+
+				h2 {
+					font-size: 1.3rem;
+				}
+
+				.code-block {
+					font-size: 0.9rem;
+					padding: 0.75rem;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<header>
+			<h1>📋 Основные решения и общие принципы работы с формами</h1>
+			<p class="tagline">
+				Руководство по созданию интерактивных веб-форм с сохранением состояния
+			</p>
+		</header>
+
+		<main>
+			<section class="principle-card">
+				<div class="principle-header">
+					<span class="section-number">1</span>
+					<h2>Обработка формы (динамический расчёт)</h2>
+				</div>
+
+				<div class="key-concept">
+					<strong>Принцип:</strong> Мгновенный пересчёт при любом изменении
+					ввода.
+				</div>
+
+				<div class="techniques">
+					<h3>Техники:</h3>
+					<ul>
+						<li>
+							<code>addEventListener('input', calculate)</code> на поле ввода
+							зарплаты.
+						</li>
+						<li>
+							<code>addEventListener('change', calculate)</code> на чекбокс.
+						</li>
+						<li>
+							Функция <code>calculate()</code> читает значения, выполняет
+							математику и сразу обновляет DOM.
+						</li>
+					</ul>
+				</div>
+
+				<div class="code-block">
+					// Пример обработки событий grossInput.addEventListener('input',
+					calculate); unionCheck.addEventListener('change', calculate); function
+					calculate() { // Чтение значений и вычисления let gross =
+					Number(grossInput.value) || 0; const tax13 = gross * 0.13; // ...
+					остальные расчёты // Немедленное обновление интерфейса
+					tax13El.textContent = format(tax13); }
+				</div>
+
+				<div class="important-note">
+					💡 <strong>Важно:</strong> Не ждём нажатия кнопки «Рассчитать» — UX
+					становится отзывчивым.
+				</div>
+			</section>
+
+			<section class="principle-card">
+				<div class="principle-header">
+					<span class="section-number">2</span>
+					<h2>Работа с чекбоксом (профсоюзный взнос)</h2>
+				</div>
+
+				<div class="key-concept">
+					<strong>Принцип:</strong> Условная логика в расчётах и отображении.
+				</div>
+
+				<div class="techniques">
+					<h3>Техники:</h3>
+					<ul>
+						<li>Читаем состояние: <code>unionCheck.checked</code></li>
+						<li>
+							В расчётах: <code>unionCheck.checked ? gross * 0.01 : 0</code>
+						</li>
+						<li>
+							В отображении: условный рендеринг (<code
+								>? format(unionTax) : '—'</code
+							>)
+						</li>
+					</ul>
+				</div>
+
+				<div class="code-block">
+					// Условные вычисления на основе чекбокса const unionTax =
+					unionCheck.checked ? gross * 0.01 : 0; const net = gross - tax13 -
+					unionTax; // Условное отображение в интерфейсе unionTaxEl.textContent
+					= unionCheck.checked ? format(unionTax) : '—';
+				</div>
+
+				<div class="important-note">
+					🎯 <strong>Ключевое:</strong> Один чекбокс управляет и вычислениями, и
+					UI.
+				</div>
+			</section>
+
+			<section class="principle-card">
+				<div class="principle-header">
+					<span class="section-number">3</span>
+					<h2>Сохранение в Storage (localStorage)</h2>
+				</div>
+
+				<div class="key-concept">
+					<strong>Принцип:</strong> Храним историю как массив объектов в JSON.
+				</div>
+
+				<div class="techniques">
+					<h3>Техники:</h3>
+					<ul>
+						<li>
+							<strong>Ключ:</strong> <code>const KEY = 'salaryHistory'</code> —
+							для избежания опечаток
+						</li>
+						<li>
+							<strong>Чтение:</strong>
+							<code>JSON.parse(localStorage.getItem(KEY)) || []</code> (защита
+							от null)
+						</li>
+						<li>
+							<strong>Запись:</strong>
+							<code>localStorage.setItem(KEY, JSON.stringify(history))</code>
+						</li>
+						<li>
+							<strong>Структура данных:</strong> Массив объектов с полями
+							<code>date, gross, tax13, union, net</code>
+						</li>
+					</ul>
+				</div>
+
+				<div class="code-block">
+					// Работа с localStorage const KEY = 'salaryHistory'; let history =
+					JSON.parse(localStorage.getItem(KEY)) || []; function
+					saveCalculation() { const entry = { date: new
+					Date().toLocaleString('ru-RU'), gross: gross, tax13: gross * 0.13,
+					union: unionCheck.checked ? gross * 0.01 : null, net: gross - gross *
+					0.13 - (unionCheck.checked ? gross * 0.01 : 0) };
+					history.unshift(entry); // Добавляем в начало
+					localStorage.setItem(KEY, JSON.stringify(history)); }
+				</div>
+
+				<div class="important-note">
+					📌 <strong>Важно:</strong> Добавляем новые записи в начало
+					(<code>unshift</code>) для естественного порядка «свежие сверху».
+				</div>
+			</section>
+
+			<section class="principle-card">
+				<div class="principle-header">
+					<span class="section-number">4</span>
+					<h2>Вывод истории</h2>
+				</div>
+
+				<div class="key-concept">
+					<strong>Принцип:</strong> Динамическое создание элементов на основе
+					данных.
+				</div>
+
+				<div class="techniques">
+					<h3>Техники:</h3>
+					<ul>
+						<li><code>forEach</code> по массиву истории</li>
+						<li>
+							<code>createElement('li') + innerHTML</code> (шаблонная строка)
+						</li>
+						<li>
+							Форматирование чисел и условное отображение (<code
+								>item.union ? ... : '—'</code
+							>)
+						</li>
+						<li>Очистка перед рендерингом: <code>innerHTML = ''</code></li>
+						<li>
+							Форматирование даты: <code>toLocaleString('ru-RU')</code> для
+							локализации
+						</li>
+					</ul>
+				</div>
+
+				<div class="code-block">
+					function renderHistory() { historyList.innerHTML = ''; // Очищаем
+					перед рендерингом history.forEach(item => { const li =
+					document.createElement('li'); li.innerHTML = `
+					<time>${item.date}</time><br />
+					Грязными: <strong>${format(item.gross)} ₽</strong><br />
+					НДФЛ 13%: <strong>${format(item.tax13)} ₽</strong><br />
+					Профсоюз:
+					<strong>${item.union ? format(item.union) + ' ₽' : '—'}</strong><br />
+					Чистыми: <strong>${format(item.net)} ₽</strong>
+					`; historyList.appendChild(li); }); }
+				</div>
+			</section>
+
+			<section class="principle-card">
+				<div class="principle-header">
+					<span class="section-number">5</span>
+					<h2>Обработка нажатий (кнопки)</h2>
+				</div>
+
+				<div class="techniques">
+					<h3>Кнопка «Сброс»:</h3>
+					<ul>
+						<li>
+							Очищает поле и чекбокс: <code>value = ''</code>,
+							<code>checked = false</code>
+						</li>
+						<li>Вызывает <code>calculate()</code> для обновления UI</li>
+					</ul>
+
+					<div class="code-block">
+						resetBtn.addEventListener('click', () => { grossInput.value = '';
+						unionCheck.checked = false; calculate(); // Обновляем интерфейс });
+					</div>
+
+					<h3>Кнопка «Сохранить расчёт»:</h3>
+					<ul>
+						<li>Проверяет валидность данных (<code>gross > 0</code>)</li>
+						<li>
+							Создает объект записи, добавляет в массив, сохраняет в
+							localStorage
+						</li>
+						<li>Перерисовывает историю</li>
+					</ul>
+
+					<div class="code-block">
+						saveBtn.addEventListener('click', () => { const gross =
+						Number(grossInput.value) || 0; if (gross <= 0) return; // Проверка
+						валидности // Создание и сохранение записи const entry = { /* ... */
+						}; history.unshift(entry); localStorage.setItem(KEY,
+						JSON.stringify(history)); renderHistory(); // Обновляем отображение
+						истории });
+					</div>
+				</div>
+			</section>
+
+			<section
+				class="important-note"
+				style="background: #f0fff4; border-left-color: #38a169"
+			>
+				<h3>🎯 Итоговые рекомендации:</h3>
+				<p>
+					Эта структура может быть применена для любых аналогичных задач:
+					калькуляторы, конвертеры, простые CRUD-приложения. Ключевые элементы:
+				</p>
+				<ul>
+					<li>
+						<strong>Разделение ответственности:</strong> HTML (структура), CSS
+						(оформление), JS (логика)
+					</li>
+					<li>
+						<strong>Работа с данными:</strong> Единый источник данных →
+						обновление storage → перерисовка UI
+					</li>
+					<li>
+						<strong>UX-ориентированность:</strong> Мгновенная обратная связь,
+						защита от ошибок, удобный формат
+					</li>
+				</ul>
+			</section>
+		</main>
+
+		<footer
+			style="
+				margin-top: 3rem;
+				padding-top: 1rem;
+				border-top: 1px solid #e2e8f0;
+				text-align: center;
+				color: #718096;
+			"
+		>
+			<p>
+				Данное руководство основано на примере приложения "Расчёт чистой
+				зарплаты"
+			</p>
+			<p>
+				Используемые технологии: HTML, CSS (Water.css), JavaScript, localStorage
+			</p>
+		</footer>
+	</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Расчет зарплаты</title>
+		<link
+			rel="stylesheet"
+			href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css"
+		/>
+		<style>
+			.result {
+				margin: 20px 0;
+				padding: 15px;
+				background: #f5f5f5;
+			}
+			.history-item {
+				border-bottom: 1px solid #ddd;
+				padding: 10px 0;
+			}
+			.error {
+				color: red;
+				font-size: 0.9em;
+			}
+			button {
+				margin-right: 10px;
+			}
+		</style>
+	</head>
+	<body>
+		<h1>Расчет чистой зарплаты</h1>
+
+		<form id="salaryForm">
+			<label for="salary">Зарплата (руб):</label>
+			<input type="number" id="salary" placeholder="Введите сумму" min="0" />
+			<div class="error" id="salaryError"></div>
+
+			<label>
+				<input type="checkbox" id="unionCheck" />
+				Учитывать профсоюзный взнос (1%)
+			</label>
+
+			<div class="result">
+				<h3>Результаты расчета:</h3>
+				<p>Подоходный налог (13%): <span id="taxResult">0</span> руб.</p>
+				<p>Профсоюзный взнос: <span id="unionResult">-</span></p>
+				<p>
+					<strong>Чистая зарплата: <span id="netResult">0</span> руб.</strong>
+				</p>
+			</div>
+
+			<button type="button" id="saveBtn">Сохранить расчет</button>
+			<button type="button" id="resetBtn">Сброс</button>
+			<button type="button" id="clearHistoryBtn">Очистить историю</button>
+		</form>
+
+		<h2>История расчетов</h2>
+		<div id="history"></div>
+
+		<script>
+			// Полный JavaScript код из шагов 2-5
+			// ... (вставить весь код сюда)
+		</script>
+	</body>
+</html>
